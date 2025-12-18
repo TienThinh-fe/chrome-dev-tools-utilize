@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevTools Demo Shop - QA Training</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-content">
+      <h1 class="logo">🛒 DevTools Demo Shop</h1>
+      <nav class="nav">
+        <a href="#" class="nav-link active" data-page="products">Products</a>
+        <a href="#" class="nav-link" data-page="cart">
+          Cart
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+        <a href="#" class="nav-link" data-page="orders">Orders</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container main-content">
+    <!-- Products Page -->
+    <section id="products-page" class="page active">
+      <h2 class="page-title">Our Products</h2>
+      <p class="page-subtitle">Browse our amazing collection</p>
+
+      <!-- Category Filter - For Elements Tab Demo -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="Electronics">Electronics</button>
+        <button class="filter-btn" data-category="Accessories">Accessories</button>
+        <button class="filter-btn" data-category="Home Office">Home Office</button>
+      </div>
+
+      <div class="products-grid" id="products-container">
+        <!-- Products will be loaded here -->
+        <div class="loading">Loading products...</div>
+      </div>
+    </section>
+
+    <!-- Cart Page -->
+    <section id="cart-page" class="page">
+      <h2 class="page-title">Your Cart</h2>
+      <p class="page-subtitle">Review your items before checkout</p>
+
+      <div class="cart-container">
+        <div class="cart-items" id="cart-items">
+          <!-- Cart items will be loaded here -->
+        </div>
+
+        <div class="cart-summary" id="cart-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-row">
+            <span>Subtotal:</span>
+            <span id="cart-subtotal">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping:</span>
+            <span>FREE</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total:</span>
+            <span id="cart-total">$0.00</span>
+          </div>
+          <button class="btn btn-primary btn-checkout" id="checkout-btn" disabled>
+            Proceed to Checkout
+          </button>
+        </div>
+      </div>
+
+      <div class="empty-cart" id="empty-cart" style="display: none;">
+        <p>Your cart is empty</p>
+        <button class="btn btn-primary" onclick="showPage('products')">Continue Shopping</button>
+      </div>
+    </section>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkout-modal">
+      <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h2>Checkout</h2>
+        <form id="checkout-form">
+          <div class="form-group">
+            <label for="customer-name">Full Name *</label>
+            <input type="text" id="customer-name" required placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label for="customer-email">Email *</label>
+            <input type="email" id="customer-email" required placeholder="john@example.com">
+          </div>
+          <div class="form-group">
+            <label for="customer-address">Shipping Address *</label>
+            <textarea id="customer-address" required placeholder="123 Main St, City, Country"></textarea>
+          </div>
+          <div class="checkout-total">
+            <span>Total to pay:</span>
+            <span id="checkout-total-amount">$0.00</span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Place Order</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal" id="confirmation-modal">
+      <div class="modal-content confirmation">
+        <div class="success-icon">✓</div>
+        <h2>Order Placed Successfully!</h2>
+        <p>Your order ID is: <strong id="order-id"></strong></p>
+        <p>Total: <strong id="order-total"></strong></p>
+        <button class="btn btn-primary" onclick="closeConfirmation()">Continue Shopping</button>
+      </div>
+    </div>
+
+    <!-- Orders Page -->
+    <section id="orders-page" class="page">
+      <h2 class="page-title">Order History</h2>
+      <p class="page-subtitle">View your past orders</p>
+
+      <div class="orders-list" id="orders-container">
+        <!-- Orders will be loaded here -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>DevTools Demo Shop - For QA Training Purposes Only</p>
+      <p class="footer-tip">💡 Tip: Press F12 to open Chrome DevTools</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
